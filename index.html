@@ -3,114 +3,150 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AYNAR — Guided by light. Made for ease.</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<title>AYNAR</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --mocha:#3B1F14;
-  --choc:#5C2D1A;
-  --caramel:#C9933A;
-  --cream:#FAF7F2;
-  --surface:#F2EBE0;
-  --surface2:#E8DDD0;
-  --text:#2C1810;
-  --muted:#8A6A58;
-  --white:#FFFFFF;
+  --mocha:#2A1508;
+  --mocha2:#3D1E0C;
+  --mocha3:#5C2D1A;
+  --gold:#C9933A;
+  --gold2:#E8B86D;
+  --cream:#FAF6EE;
+  --warm:#F2E8D8;
+  --warm2:#E8D9C4;
+  --warm3:#D4C0A8;
+  --text:#2A1508;
+  --muted:#8A6A50;
+  --muted2:#A88060;
 }
 html{scroll-behavior:smooth}
-body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);line-height:1.6;overflow-x:hidden}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
 
-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.1rem 1.5rem;background:rgba(250,247,242,0.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(44,24,16,0.08)}
-.nav-logo{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--mocha);text-decoration:none;letter-spacing:0.08em}
-.nav-links{display:flex;gap:1.5rem;list-style:none}
-.nav-links a{text-decoration:none;font-size:0.8rem;font-weight:500;color:var(--muted);letter-spacing:0.05em;text-transform:uppercase;transition:color 0.2s}
-.nav-links a:hover{color:var(--mocha)}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:1.25rem 2rem;transition:background 0.3s,border 0.3s}
+nav.scrolled{background:rgba(42,21,8,0.97);border-bottom:1px solid rgba(201,147,58,0.15)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;color:var(--cream);text-decoration:none;letter-spacing:0.2em}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{text-decoration:none;font-size:0.72rem;font-weight:500;color:rgba(250,246,238,0.6);letter-spacing:0.15em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--gold)}
 
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:7rem 1.5rem 4rem;position:relative;overflow:hidden;background:var(--mocha)}
-.hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 60% 40%, rgba(201,147,58,0.12) 0%, transparent 60%)}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.72rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--caramel);margin-bottom:1.5rem}
-.hero-eyebrow::before,.hero-eyebrow::after{content:'';width:32px;height:1px;background:var(--caramel);opacity:0.5}
-.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,7vw,5rem);line-height:1.05;letter-spacing:-0.01em;color:var(--cream);margin-bottom:1.5rem;max-width:700px}
-.hero h1 em{font-style:italic;color:var(--caramel)}
-.hero-tagline{font-size:1rem;color:rgba(250,247,242,0.6);letter-spacing:0.08em;margin-bottom:2.5rem;font-style:italic}
-.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
-.btn-primary{display:inline-flex;align-items:center;gap:0.5rem;background:var(--caramel);color:var(--white);padding:0.875rem 2rem;border-radius:100px;text-decoration:none;font-size:0.875rem;font-weight:500;letter-spacing:0.03em;transition:opacity 0.2s;border:none;cursor:pointer}
-.btn-primary:hover{opacity:0.88}
-.btn-ghost{display:inline-flex;align-items:center;gap:0.5rem;background:transparent;color:var(--cream);padding:0.875rem 2rem;border-radius:100px;text-decoration:none;font-size:0.875rem;font-weight:500;border:1px solid rgba(250,247,242,0.3);transition:border-color 0.2s;cursor:pointer}
-.btn-ghost:hover{border-color:rgba(250,247,242,0.7)}
-.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(250,247,242,0.35);display:flex;flex-direction:column;align-items:center;gap:0.5rem}
-.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom, rgba(250,247,242,0.35), transparent)}
+/* HERO */
+.hero{min-height:100vh;background:var(--mocha);display:flex;flex-direction:column;justify-content:flex-end;padding:0 2rem 5rem;position:relative;overflow:hidden}
+.hero-bg-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Cormorant Garamond',serif;font-size:clamp(8rem,22vw,18rem);font-weight:300;color:rgba(255,255,255,0.025);white-space:nowrap;pointer-events:none;letter-spacing:0.1em;line-height:1}
+.hero-tag{display:inline-flex;align-items:center;gap:0.75rem;font-size:0.68rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:2rem}
+.hero-tag::before{content:'';width:40px;height:1px;background:var(--gold);opacity:0.6}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3.5rem,9vw,7rem);font-weight:300;line-height:1.0;color:var(--cream);letter-spacing:-0.01em;margin-bottom:1.5rem;max-width:800px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:0.95rem;color:rgba(250,246,238,0.5);letter-spacing:0.06em;margin-bottom:3rem;font-style:italic;font-family:'Cormorant Garamond',serif;font-size:1.2rem}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+.btn-gold{display:inline-flex;align-items:center;gap:0.6rem;background:var(--gold);color:var(--mocha);padding:1rem 2.25rem;border-radius:0;text-decoration:none;font-size:0.75rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;transition:background 0.2s;border:none;cursor:pointer}
+.btn-gold:hover{background:var(--gold2)}
+.btn-outline{display:inline-flex;align-items:center;gap:0.6rem;background:transparent;color:var(--cream);padding:1rem 2.25rem;border-radius:0;text-decoration:none;font-size:0.75rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;border:1px solid rgba(250,246,238,0.25);transition:border-color 0.2s;cursor:pointer}
+.btn-outline:hover{border-color:rgba(250,246,238,0.6)}
+.hero-scroll{position:absolute;right:2rem;bottom:4rem;display:flex;flex-direction:column;align-items:center;gap:0.5rem;font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(250,246,238,0.3)}
+.scroll-line{width:1px;height:60px;background:linear-gradient(to bottom,rgba(201,147,58,0.5),transparent)}
 
-section{padding:5rem 1.5rem}
+/* MARQUEE STRIP */
+.marquee-strip{background:var(--gold);padding:0.75rem 0;overflow:hidden;white-space:nowrap}
+.marquee-inner{display:inline-flex;animation:marquee 20s linear infinite}
+.marquee-item{font-family:'Cormorant Garamond',serif;font-size:1rem;font-style:italic;color:var(--mocha);padding:0 2rem;letter-spacing:0.05em;opacity:0.8}
+.marquee-dot{color:var(--mocha);opacity:0.5}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 
-.values{background:var(--surface);text-align:center}
-.values-grid{display:grid;grid-template-columns:1fr;gap:1.5rem;max-width:860px;margin:0 auto}
-.value-card{background:var(--white);border:1px solid rgba(44,24,16,0.08);border-radius:16px;padding:2rem 1.5rem}
-.value-icon{font-size:1.8rem;margin-bottom:1rem}
-.value-title{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--mocha);margin-bottom:0.5rem}
-.value-desc{font-size:0.875rem;color:var(--muted);line-height:1.75}
+/* INTRO STRIP */
+.intro{background:var(--warm);padding:5rem 2rem;display:flex;flex-direction:column;align-items:center;text-align:center}
+.intro-eyebrow{font-size:0.68rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem}
+.intro h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:300;line-height:1.2;color:var(--mocha);max-width:640px;margin-bottom:1.5rem;letter-spacing:-0.01em}
+.intro h2 em{font-style:italic;color:var(--muted)}
+.intro p{font-size:0.9rem;color:var(--muted);line-height:1.9;max-width:480px}
 
-.section-label{font-size:0.72rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--caramel);margin-bottom:0.6rem;text-align:center}
-.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.5rem);letter-spacing:-0.02em;line-height:1.15;margin-bottom:0.75rem;text-align:center;color:var(--mocha)}
-.section-sub{font-size:0.9rem;color:var(--muted);line-height:1.8;margin-bottom:3rem;text-align:center;max-width:480px;margin-left:auto;margin-right:auto}
+/* VALUES */
+.values{background:var(--mocha);padding:5rem 2rem}
+.values-inner{max-width:900px;margin:0 auto}
+.values-head{margin-bottom:3.5rem}
+.values-head .eyebrow{font-size:0.68rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.values-head h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:300;color:var(--cream);letter-spacing:-0.01em}
+.values-grid{display:grid;grid-template-columns:1fr;gap:1px;border:1px solid rgba(250,246,238,0.06)}
+.value-row{display:flex;align-items:flex-start;gap:2rem;padding:2rem;border-bottom:1px solid rgba(250,246,238,0.06);transition:background 0.2s}
+.value-row:hover{background:rgba(250,246,238,0.03)}
+.value-row:last-child{border-bottom:none}
+.value-num{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;color:rgba(201,147,58,0.25);flex-shrink:0;width:60px;line-height:1}
+.value-content{}
+.value-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:400;color:var(--cream);margin-bottom:0.4rem}
+.value-desc{font-size:0.85rem;color:rgba(250,246,238,0.45);line-height:1.8}
 
-.collection{background:var(--cream)}
-.collection-grid{display:grid;grid-template-columns:1fr;gap:1.25rem;max-width:900px;margin:0 auto}
-.collection-card{background:var(--surface);border-radius:20px;overflow:hidden;position:relative}
-.collection-visual{height:220px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.collection-visual.v1{background:linear-gradient(135deg, #3B1F14 0%, #5C2D1A 100%)}
-.collection-visual.v2{background:linear-gradient(135deg, #5C2D1A 0%, #8A4A2A 100%)}
-.collection-visual.v3{background:linear-gradient(135deg, #2C1810 0%, #3B1F14 100%)}
-.coming-soon-badge{position:absolute;top:1rem;right:1rem;background:rgba(201,147,58,0.9);color:white;font-size:0.65rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:0.3rem 0.75rem;border-radius:100px}
-.collection-placeholder{display:flex;flex-direction:column;align-items:center;gap:0.75rem;color:rgba(250,247,242,0.5)}
-.collection-placeholder-icon{font-size:2.5rem;opacity:0.4}
-.collection-placeholder span{font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase}
-.collection-info{padding:1.25rem}
-.collection-name{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--mocha);margin-bottom:0.25rem}
-.collection-desc{font-size:0.82rem;color:var(--muted);line-height:1.6}
-.collection-tag{display:inline-block;margin-top:0.75rem;font-size:0.7rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--caramel);border:1px solid var(--caramel);border-radius:100px;padding:0.2rem 0.75rem}
+/* COLLECTION */
+.collection{background:var(--cream);padding:5rem 2rem}
+.collection-head{text-align:center;margin-bottom:3rem}
+.collection-head .eyebrow{font-size:0.68rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.collection-head h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:300;color:var(--mocha);letter-spacing:-0.01em}
+.coll-grid{display:grid;grid-template-columns:1fr;gap:1.5rem;max-width:960px;margin:0 auto}
+.coll-card{background:var(--warm);overflow:hidden;position:relative;cursor:pointer}
+.coll-visual{height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.coll-visual.v1{background:var(--mocha)}
+.coll-visual.v2{background:var(--mocha2)}
+.coll-visual.v3{background:var(--mocha3)}
+.coll-visual-inner{display:flex;flex-direction:column;align-items:center;gap:1rem;opacity:0.4}
+.coll-glyph{font-family:'Cormorant Garamond',serif;font-size:5rem;font-weight:300;color:var(--cream);line-height:1}
+.coll-glyph-label{font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--cream)}
+.coll-badge{position:absolute;bottom:1.25rem;left:1.25rem;background:var(--gold);color:var(--mocha);font-size:0.62rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;padding:0.3rem 0.85rem}
+.coll-info{padding:1.5rem}
+.coll-name{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;color:var(--mocha);margin-bottom:0.4rem}
+.coll-desc{font-size:0.83rem;color:var(--muted);line-height:1.75}
+.coll-link{display:inline-flex;align-items:center;gap:0.4rem;margin-top:1rem;font-size:0.72rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);text-decoration:none}
+.coll-link::after{content:'→';transition:transform 0.2s}
+.coll-card:hover .coll-link::after{transform:translateX(4px)}
 
-.about{background:var(--mocha);color:var(--cream)}
-.about-inner{max-width:700px;margin:0 auto;text-align:center}
-.about .section-label{color:var(--caramel)}
-.about .section-title{color:var(--cream)}
-.about-text{font-size:1rem;color:rgba(250,247,242,0.7);line-height:1.9;margin-bottom:2rem}
-.about-quote{font-family:'Playfair Display',serif;font-size:1.3rem;font-style:italic;color:var(--caramel);line-height:1.6;padding:1.5rem 0;border-top:1px solid rgba(250,247,242,0.1);border-bottom:1px solid rgba(250,247,242,0.1);margin-bottom:2rem}
-.about-values{display:flex;flex-wrap:wrap;gap:0.5rem;justify-content:center}
-.about-val{background:rgba(250,247,242,0.08);border:1px solid rgba(250,247,242,0.15);border-radius:100px;padding:0.35rem 1rem;font-size:0.78rem;color:rgba(250,247,242,0.7);letter-spacing:0.05em}
+/* ABOUT */
+.about{background:var(--warm2);padding:5rem 2rem}
+.about-inner{max-width:860px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:3rem}
+.about-left .eyebrow{font-size:0.68rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem}
+.about-left h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3rem);font-weight:300;color:var(--mocha);line-height:1.15;letter-spacing:-0.01em;margin-bottom:1.5rem}
+.about-left p{font-size:0.9rem;color:var(--muted);line-height:1.9;margin-bottom:1rem}
+.about-right{}
+.about-quote-block{background:var(--mocha);padding:2.5rem;margin-bottom:1.5rem}
+.about-quote-text{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-style:italic;font-weight:300;color:var(--cream);line-height:1.5;margin-bottom:1rem}
+.about-quote-attr{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);opacity:0.7}
+.about-pills{display:flex;flex-wrap:wrap;gap:0.5rem}
+.about-pill{background:transparent;border:1px solid var(--warm3);color:var(--muted);font-size:0.75rem;padding:0.4rem 1rem;letter-spacing:0.05em}
 
-.contact-band{background:var(--surface2);text-align:center;padding:4rem 1.5rem}
-.contact-band .section-title{margin-bottom:0.5rem}
-.contact-band .section-sub{margin-bottom:2rem}
-.contact-links{display:flex;flex-direction:column;gap:0.75rem;align-items:center}
-.contact-link{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;padding:0.8rem 2rem;border-radius:100px;text-decoration:none;font-size:0.875rem;font-weight:500;border:1px solid rgba(44,24,16,0.2);color:var(--text);background:var(--white);width:100%;max-width:280px;transition:border-color 0.2s,color 0.2s}
-.contact-link:hover{border-color:var(--caramel);color:var(--caramel)}
+/* CONTACT */
+.contact{background:var(--mocha);padding:5rem 2rem;text-align:center}
+.contact .eyebrow{font-size:0.68rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem}
+.contact h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.5rem);font-weight:300;color:var(--cream);letter-spacing:-0.01em;margin-bottom:0.75rem}
+.contact p{font-size:0.9rem;color:rgba(250,246,238,0.45);margin-bottom:2.5rem;font-style:italic;font-family:'Cormorant Garamond',serif;font-size:1.1rem}
+.contact-row{display:flex;flex-direction:column;gap:0.75rem;align-items:center}
+.contact-btn{display:inline-flex;align-items:center;gap:0.6rem;padding:1rem 2.5rem;font-size:0.75rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;text-decoration:none;transition:all 0.2s;width:100%;max-width:280px;justify-content:center}
+.contact-btn.gold{background:var(--gold);color:var(--mocha)}
+.contact-btn.gold:hover{background:var(--gold2)}
+.contact-btn.outline{background:transparent;color:var(--cream);border:1px solid rgba(250,246,238,0.2)}
+.contact-btn.outline:hover{border-color:rgba(250,246,238,0.5)}
 
-footer{background:var(--mocha);text-align:center;padding:2rem 1.5rem}
-footer p{font-size:0.75rem;color:rgba(250,247,242,0.3);letter-spacing:0.05em}
-footer span{color:var(--caramel)}
+footer{background:var(--mocha2);padding:2rem;display:flex;flex-direction:column;align-items:center;gap:0.5rem;border-top:1px solid rgba(201,147,58,0.15)}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:300;color:rgba(250,246,238,0.3);letter-spacing:0.2em}
+footer p{font-size:0.7rem;color:rgba(250,246,238,0.2);letter-spacing:0.08em}
 
-.fade-in{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease}
-.fade-in.visible{opacity:1;transform:none}
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease}
+.fade-up.visible{opacity:1;transform:none}
 
-@media(min-width:600px){
-  .values-grid{grid-template-columns:repeat(3,1fr)}
-  .collection-grid{grid-template-columns:1fr 1fr}
-  .contact-links{flex-direction:row;justify-content:center}
-  .contact-link{width:auto}
+@media(min-width:640px){
+  .coll-grid{grid-template-columns:1fr 1fr}
+  .contact-row{flex-direction:row;justify-content:center}
+  .contact-btn{width:auto}
 }
 @media(min-width:900px){
-  nav{padding:1.1rem 4rem}
-  section{padding:6rem 4rem}
-  .collection-grid{grid-template-columns:repeat(3,1fr)}
-  .contact-band{padding:5rem 4rem}
+  nav{padding:1.25rem 5rem}
+  .hero{padding:0 5rem 6rem}
+  .intro,.values,.collection,.about,.contact{padding:7rem 5rem}
+  .coll-grid{grid-template-columns:repeat(3,1fr)}
+  .about-inner{grid-template-columns:1fr 1fr;align-items:start}
 }
 </style>
 </head>
 <body>
 
-<nav>
+<nav id="nav">
   <a href="#" class="nav-logo">AYNAR</a>
   <ul class="nav-links">
     <li><a href="#collection">Collection</a></li>
@@ -120,12 +156,13 @@ footer span{color:var(--caramel)}
 </nav>
 
 <section class="hero">
-  <div class="hero-eyebrow">Modest Wear</div>
+  <div class="hero-bg-text">AYNAR</div>
+  <div class="hero-tag">Modest Wear · Kano, Nigeria</div>
   <h1>Guided by <em>light.</em><br>Made for ease.</h1>
-  <p class="hero-tagline">Clothing that honours you — inside and out.</p>
+  <p class="hero-sub">Clothing that honours the woman within.</p>
   <div class="hero-ctas">
-    <a href="#collection" class="btn-primary">Explore Collection →</a>
-    <a href="#about" class="btn-ghost">Our Story</a>
+    <a href="#collection" class="btn-gold">Explore Collection</a>
+    <a href="#about" class="btn-outline">Our Story</a>
   </div>
   <div class="hero-scroll">
     <div class="scroll-line"></div>
@@ -133,74 +170,107 @@ footer span{color:var(--caramel)}
   </div>
 </section>
 
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span class="marquee-item">Modest Wear</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">Guided by Light</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">Made for Ease</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">Kano, Nigeria</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">Woman-led</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">Slow Fashion</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">Modest Wear</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">Guided by Light</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">Made for Ease</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">Kano, Nigeria</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">Woman-led</span><span class="marquee-dot"> · </span>
+    <span class="marquee-item">Slow Fashion</span><span class="marquee-dot"> · </span>
+  </div>
+</div>
+
+<section class="intro">
+  <div class="intro-eyebrow">The Brand</div>
+  <h2>Modesty is not a <em>limitation.</em><br>It is a declaration.</h2>
+  <p>AYNAR was built for the woman who moves through the world with intention — covered, comfortable, and completely herself. Every piece is designed to honour that.</p>
+</section>
+
 <section class="values">
-  <div class="section-label">Why AYNAR</div>
-  <h2 class="section-title">Modesty, reimagined.</h2>
-  <p class="section-sub">Every piece is designed with intention — for the woman who moves through the world with grace and purpose.</p>
-  <div class="values-grid">
-    <div class="value-card fade-in">
-      <div class="value-icon">🌿</div>
-      <div class="value-title">Intentional Design</div>
-      <div class="value-desc">Each silhouette is considered from the inside out — comfort first, elegance always.</div>
+  <div class="values-inner">
+    <div class="values-head fade-up">
+      <div class="eyebrow">Our Pillars</div>
+      <h2>What we believe in.</h2>
     </div>
-    <div class="value-card fade-in">
-      <div class="value-icon">🤍</div>
-      <div class="value-title">Modest by Nature</div>
-      <div class="value-desc">Covering without hiding. Clothing that reflects your values without compromising your style.</div>
-    </div>
-    <div class="value-card fade-in">
-      <div class="value-icon">✨</div>
-      <div class="value-title">Made with Care</div>
-      <div class="value-desc">Quality fabrics, thoughtful construction, and details that last beyond seasons.</div>
+    <div class="values-grid">
+      <div class="value-row fade-up">
+        <div class="value-num">01</div>
+        <div class="value-content">
+          <div class="value-title">Intentional Design</div>
+          <div class="value-desc">Every silhouette is considered from the inside out. Comfort first, elegance always. Nothing is accidental.</div>
+        </div>
+      </div>
+      <div class="value-row fade-up">
+        <div class="value-num">02</div>
+        <div class="value-content">
+          <div class="value-title">Modest by Nature</div>
+          <div class="value-desc">Covering without hiding. Clothing that reflects your values without asking you to disappear.</div>
+        </div>
+      </div>
+      <div class="value-row fade-up">
+        <div class="value-num">03</div>
+        <div class="value-content">
+          <div class="value-title">Made with Care</div>
+          <div class="value-desc">Quality fabrics, thoughtful construction, and details that outlast seasons and trends.</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <section id="collection" class="collection">
-  <div class="section-label">The Collection</div>
-  <h2 class="section-title">Dressed in intention.</h2>
-  <p class="section-sub">A curated selection of pieces for the modern modest woman — with more on the way.</p>
-  <div class="collection-grid">
-    <div class="collection-card fade-in">
-      <div class="collection-visual v1">
-        <div class="collection-placeholder">
-          <div class="collection-placeholder-icon">🧕</div>
-          <span>Lookbook Coming Soon</span>
+  <div class="collection-head fade-up">
+    <div class="eyebrow">The Collection</div>
+    <h2>Dressed in intention.</h2>
+  </div>
+  <div class="coll-grid">
+    <div class="coll-card fade-up">
+      <div class="coll-visual v1">
+        <div class="coll-visual-inner">
+          <div class="coll-glyph">I</div>
+          <div class="coll-glyph-label">Lookbook Coming</div>
         </div>
-        <div class="coming-soon-badge">New</div>
+        <div class="coll-badge">New</div>
       </div>
-      <div class="collection-info">
-        <div class="collection-name">The Ease Edit</div>
-        <div class="collection-desc">Flowing abayas and wide-cut sets in warm earth tones. Effortless from morning to evening.</div>
-        <span class="collection-tag">Coming Soon</span>
+      <div class="coll-info">
+        <div class="coll-name">The Ease Edit</div>
+        <div class="coll-desc">Flowing abayas and wide-cut sets in warm earth tones. Effortless from morning to evening.</div>
+        <a href="#contact" class="coll-link">Notify me</a>
       </div>
     </div>
-    <div class="collection-card fade-in">
-      <div class="collection-visual v2">
-        <div class="collection-placeholder">
-          <div class="collection-placeholder-icon">🌙</div>
-          <span>Lookbook Coming Soon</span>
+    <div class="coll-card fade-up">
+      <div class="coll-visual v2">
+        <div class="coll-visual-inner">
+          <div class="coll-glyph">II</div>
+          <div class="coll-glyph-label">Lookbook Coming</div>
         </div>
-        <div class="coming-soon-badge">Launching</div>
+        <div class="coll-badge">Launching</div>
       </div>
-      <div class="collection-info">
-        <div class="collection-name">Soft Hours</div>
-        <div class="collection-desc">Relaxed modest sets for the quiet moments — home, gatherings, slow mornings.</div>
-        <span class="collection-tag">Coming Soon</span>
+      <div class="coll-info">
+        <div class="coll-name">Soft Hours</div>
+        <div class="coll-desc">Relaxed modest sets for quiet moments — home, gatherings, slow mornings that belong to you.</div>
+        <a href="#contact" class="coll-link">Notify me</a>
       </div>
     </div>
-    <div class="collection-card fade-in">
-      <div class="collection-visual v3">
-        <div class="collection-placeholder">
-          <div class="collection-placeholder-icon">🌸</div>
-          <span>Lookbook Coming Soon</span>
+    <div class="coll-card fade-up">
+      <div class="coll-visual v3">
+        <div class="coll-visual-inner">
+          <div class="coll-glyph">III</div>
+          <div class="coll-glyph-label">Lookbook Coming</div>
         </div>
-        <div class="coming-soon-badge">Preview</div>
+        <div class="coll-badge">Preview</div>
       </div>
-      <div class="collection-info">
-        <div class="collection-name">Light & Structure</div>
-        <div class="collection-desc">Tailored modest pieces for days that demand presence — polished without effort.</div>
-        <span class="collection-tag">Coming Soon</span>
+      <div class="coll-info">
+        <div class="coll-name">Light & Structure</div>
+        <div class="coll-desc">Tailored modest pieces for days that demand presence — polished without effort.</div>
+        <a href="#contact" class="coll-link">Notify me</a>
       </div>
     </div>
   </div>
@@ -208,39 +278,55 @@ footer span{color:var(--caramel)}
 
 <section id="about" class="about">
   <div class="about-inner">
-    <div class="section-label">Our Story</div>
-    <h2 class="section-title">AYNAR was born from a feeling.</h2>
-    <p class="about-text">The feeling of wanting to get dressed and feel completely yourself — covered, comfortable, and beautiful all at once. AYNAR is a modest wear brand built for women who know exactly who they are and want their wardrobe to reflect that. Every piece is designed to move with you, not against you.</p>
-    <div class="about-quote">"Guided by light. Made for ease."</div>
-    <div class="about-values">
-      <span class="about-val">Modest wear</span>
-      <span class="about-val">Slow fashion</span>
-      <span class="about-val">Woman-led</span>
-      <span class="about-val">Kano, Nigeria</span>
-      <span class="about-val">Made with intention</span>
+    <div class="about-left fade-up">
+      <div class="eyebrow">Our Story</div>
+      <h2>Born from a feeling.</h2>
+      <p>The feeling of wanting to get dressed and feel completely yourself — covered, comfortable, and beautiful all at once.</p>
+      <p>AYNAR is a modest wear brand built for women who know exactly who they are and want their wardrobe to reflect that. Every piece is designed to move with you, not against you.</p>
+      <p>Founded in Kano, Nigeria. Woman-led. Built with love.</p>
+      <div class="about-pills" style="margin-top:1.5rem">
+        <span class="about-pill">Modest wear</span>
+        <span class="about-pill">Slow fashion</span>
+        <span class="about-pill">Woman-led</span>
+        <span class="about-pill">Kano, Nigeria</span>
+      </div>
+    </div>
+    <div class="about-right fade-up">
+      <div class="about-quote-block">
+        <div class="about-quote-text">"Guided by light. Made for ease."</div>
+        <div class="about-quote-attr">— AYNAR Brand Philosophy</div>
+      </div>
+      <div class="about-quote-block" style="background:var(--warm3)">
+        <div class="about-quote-text" style="color:var(--mocha);font-size:1.1rem">"Covering without hiding. Clothing that reflects your values without asking you to disappear."</div>
+        <div class="about-quote-attr" style="color:var(--muted)">— On our design approach</div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="contact" class="contact-band">
-  <div class="section-label">Stay Connected</div>
-  <h2 class="section-title">Be the first to know.</h2>
-  <p class="section-sub">The full collection is on its way. Get in touch to stay updated or enquire about a piece.</p>
-  <div class="contact-links">
-    <a href="mailto:aishamanarliman@gmail.com" class="contact-link">✉️ Email us</a>
-    <a href="#" class="contact-link">📸 Instagram</a>
+<section id="contact" class="contact">
+  <div class="eyebrow fade-up">Stay Connected</div>
+  <h2 class="fade-up">Be the first to know.</h2>
+  <p class="fade-up">The full collection is on its way. Get in touch or follow along.</p>
+  <div class="contact-row fade-up">
+    <a href="mailto:aishamanarliman@gmail.com" class="contact-btn gold">✉️ Email us</a>
+    <a href="https://instagram.com/aynar.ng" class="contact-btn outline">📸 @aynar.ng</a>
   </div>
 </section>
 
 <footer>
-  <p>© 2026 <span>AYNAR</span> — Guided by light. Made for ease.</p>
+  <div class="footer-logo">AYNAR</div>
+  <p>© 2026 · Guided by light. Made for ease.</p>
 </footer>
 
 <script>
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60)
+});
 const obs=new IntersectionObserver((entries)=>{
-  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*100)});
+  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*120)});
 },{threshold:0.1});
-document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
 </script>
 </body>
 </html>
